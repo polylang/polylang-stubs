@@ -9365,16 +9365,16 @@ namespace {
          * @param mixed[] $args     {
          *     Arguments used to create the language.
          *
-         *     @type string $name       Language name (used only for display).
-         *     @type string $slug       Language code (ideally 2-letters ISO 639-1 language code).
-         *     @type string $locale     WordPress locale. If something wrong is used for the locale, the .mo files will
-         *                              not be loaded...
-         *     @type int    $rtl        1 if rtl language, 0 otherwise.
-         *     @type int    $term_group Language order when displayed.
-         *     @type int    $lang_id    Optional, ID of the language to modify. An empty value means the language is
-         *                              being created.
-         *     @type string $flag       Optional, country code, {@see /polylang/src/settings/flags.php}.
-         *     @type string $fallbacks  Optional, comma-separated list of fallback locales.
+         *     @type string          $name       Language name (used only for display).
+         *     @type string          $slug       Language code (ideally 2-letters ISO 639-1 language code).
+         *     @type string          $locale     WordPress locale. If something wrong is used for the locale, the .mo files will
+         *                                       not be loaded...
+         *     @type int             $rtl        1 if rtl language, 0 otherwise.
+         *     @type int             $term_group Language order when displayed.
+         *     @type int             $lang_id    Optional, ID of the language to modify. An empty value means the language is
+         *                                       being created.
+         *     @type string          $flag       Optional, country code, {@see /polylang/src/settings/flags.php}.
+         *     @type string|string[] $fallbacks  Optional, comma-separated list of fallback locales.
          * }
          * @return mixed[]
          *
@@ -9386,7 +9386,7 @@ namespace {
          *     term_group: int,
          *     lang_id?: int,
          *     flag?: string,
-         *     fallbacks?: string,
+         *     fallbacks?: string|string[],
          * } $args
          */
         public function add_locale_fallback_to_language_metas($add_data, $args)

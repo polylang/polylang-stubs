@@ -26172,6 +26172,9 @@ namespace {
         /**
          * Prepares the rewrite rules filters.
          *
+         * Attaches filters once custom post types and taxonomies are registered.
+         * Does not depend on languages existing yet; `rewrite_rules()` is a no-op until they do.
+         *
          * @since 0.8.1
          * @since 3.5 Hooked to `pll_prepare_rewrite_rules` and remove `$pre` parameter.
          *

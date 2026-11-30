@@ -29116,11 +29116,78 @@ namespace {
      * @package Polylang
      */
     /**
+     * Extracts the parsing rules from a `gutenberg-block` node (`wpml-config.xml`).
+     *
+     * @since 4.0
+     *
+     * @phpstan-import-type BlockName from PLL_WPML_Config
+     * @phpstan-import-type NodeName from PLL_WPML_Config
+     * @phpstan-import-type Rules from PLL_WPML_Config
+     * @phpstan-import-type TradTypes from PLL_WPML_Config
+     *
+     * @phpstan-import-type BlockXPath from PLL_WPML_Config
+     * @phpstan-import-type BlockKey from PLL_WPML_Config
+     * @phpstan-import-type BlockEncoding from PLL_WPML_Config
+     * @phpstan-import-type BlockIdsXPath from PLL_WPML_Config
+     * @phpstan-import-type BlockIdsKey from PLL_WPML_Config
+     * @phpstan-import-type ParsingRules from PLL_WPML_Config
+     */
+    class PLL_WPML_Config_Block_Parser
+    {
+        /**
+         * Constructor.
+         *
+         * @since 4.0
+         *
+         * @param SimpleXMLElement $block_node The XML node to parse. The node must correspond to a block.
+         */
+        public function __construct(\SimpleXMLElement $block_node)
+        {
+        }
+        /**
+         * Parses the block node and its children, and merges the result to the given rules.
+         *
+         * @since 4.0
+         *
+         * @param array[] $parsing_rules Parsing rules to merge the new rules to.
+         * @return array[]
+         *
+         * @phpstan-param ParsingRules $parsing_rules
+         * @phpstan-return ParsingRules
+         */
+        public function merge_to(array $parsing_rules): array
+        {
+        }
+    }
+    /**
+     * @package Polylang
+     */
+    /**
      * Reads and interprets the file wpml-config.xml
      * See http://wpml.org/documentation/support/language-configuration-files/
      * The language switcher configuration is not interpreted
      *
      * @since 1.0
+     *
+     * @phpstan-type BlockName     non-falsy-string
+     * @phpstan-type XPath         non-falsy-string
+     * @phpstan-type NodeName      non-empty-string
+     * @phpstan-type Rules         array<NodeName, array|true>
+     * @phpstan-type EncodingTypes non-falsy-string
+     * @phpstan-type TradTypes     'term'|'post'|'attachment'|'wp_block'
+     *
+     * @phpstan-type BlockXPath    array<BlockName, list<XPath>>
+     * @phpstan-type BlockKey      array<BlockName, Rules>
+     * @phpstan-type BlockEncoding array<BlockName, array<EncodingTypes>>
+     * @phpstan-type BlockIdsXPath array<BlockName, array<TradTypes, list<XPath>>>
+     * @phpstan-type BlockIdsKey   array<BlockName, array<TradTypes, Rules>>
+     * @phpstan-type ParsingRules  array{
+     *     PLL_WPML_Config::TEXT_IN_CONTENT?: BlockXPath,
+     *     PLL_WPML_Config::TEXT_IN_ATTRIBUTES?: BlockKey,
+     *     PLL_WPML_Config::TEXT_ENCODING?: BlockEncoding,
+     *     PLL_WPML_Config::IDS_IN_CONTENT?: BlockIdsXPath,
+     *     PLL_WPML_Config::IDS_IN_ATTRIBUTES?: BlockIdsKey
+     * }
      *
      * @phpstan-type ParsedMetas array<
      *     non-falsy-string,
@@ -29129,12 +29196,14 @@ namespace {
      *         encoding: string
      *     }
      * >
-     * @phpstan-type BlockXPath    array<non-falsy-string, list<non-empty-string>>
-     * @phpstan-type BlockKey      array<non-falsy-string, array<array|true>>
-     * @phpstan-type BlockEncoding array<non-falsy-string, array<string, non-falsy-string>>
      */
     class PLL_WPML_Config
     {
+        public const TEXT_IN_CONTENT = 'xpath';
+        public const TEXT_IN_ATTRIBUTES = 'key';
+        public const TEXT_ENCODING = 'encoding';
+        public const IDS_IN_CONTENT = 'ids_in_content';
+        public const IDS_IN_ATTRIBUTES = 'ids_in_attributes';
         /**
          * Singleton instance
          *
@@ -29160,11 +29229,7 @@ namespace {
          *
          * @var array
          *
-         * @phpstan-var array{
-         *     xpath?: BlockXPath,
-         *     key?: BlockKey,
-         *     encoding?: BlockEncoding
-         * }|null
+         * @phpstan-var ParsingRules|null
          */
         protected $parsing_rules = \null;
         /**
@@ -29379,6 +29444,34 @@ namespace {
         {
         }
         /**
+         * Translation management for IDs in blocks content.
+         *
+         * @since 4.0
+         *
+         * @param string[][] $parsing_rules Rules as Xpath expressions to evaluate in the blocks content.
+         * @return string[][]
+         *
+         * @phpstan-param BlockIdsXPath $parsing_rules
+         * @phpstan-return BlockIdsXPath
+         */
+        public function translate_blocks_ids_in_content($parsing_rules)
+        {
+        }
+        /**
+         * Translation management for IDs in block attributes.
+         *
+         * @since 4.0
+         *
+         * @param string[][] $parsing_rules Rules for blocks attributes to translate.
+         * @return string[][]
+         *
+         * @phpstan-param BlockIdsKey $parsing_rules
+         * @phpstan-return BlockIdsKey
+         */
+        public function translate_blocks_ids_in_attributes($parsing_rules)
+        {
+        }
+        /**
          * Returns rules to extract translatable strings from blocks.
          *
          * @since 3.3
@@ -29386,11 +29479,13 @@ namespace {
          * @param string $rule_tag Tag name to extract.
          * @return string[][] The rules.
          *
-         * @phpstan-param 'xpath'|'key'|'encoding' $rule_tag
+         * @phpstan-param self::TEXT_IN_CONTENT|self::TEXT_IN_ATTRIBUTES|self::TEXT_ENCODING|self::IDS_IN_CONTENT|self::IDS_IN_ATTRIBUTES $rule_tag
          * @phpstan-return (
-         *     $rule_tag is 'xpath' ? BlockXPath :
-         *         ( $rule_tag is 'key' ? BlockKey :
-         *             BlockEncoding
+         *     $rule_tag is self::TEXT_IN_CONTENT ? BlockXPath :
+         *         ( $rule_tag is self::TEXT_IN_ATTRIBUTES ? BlockKey :
+         *             ( $rule_tag is self::TEXT_ENCODING ? BlockEncoding :
+         *                 ( $rule_tag is self::IDS_IN_CONTENT ? BlockIdsXPath : BlockIdsKey )
+         *             )
          *         )
          *     )
          * )
@@ -29405,26 +29500,9 @@ namespace {
          *
          * @return array Rules completed with ones from wpml-config file.
          *
-         * @phpstan-return array{
-         *     xpath?: BlockXPath,
-         *     key?: BlockKey,
-         *     encoding?: BlockEncoding
-         * }
+         * @phpstan-return ParsingRules
          */
         protected function extract_blocks_parsing_rules()
-        {
-        }
-        /**
-         * Merges two arrays recursively.
-         * Unlike `array_merge_recursive()`, this method doesn't change the type of the values.
-         *
-         * @since 3.6
-         *
-         * @param array $array1 Array to merge into.
-         * @param array $array2 Array to merge.
-         * @return array
-         */
-        protected function array_merge_recursive(array $array1, array $array2): array
         {
         }
         /**

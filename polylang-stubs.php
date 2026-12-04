@@ -3274,20 +3274,21 @@ namespace WP_Syntex\Polylang_Pro\Modules\Machine_Translation\Clients {
          *
          * @since 3.6
          * @since 3.8 The option key `glossary_id` has been added.
+         * @since 4.0 The option key `glossary_ids` has replaced `glossary_id`.
          *
          * @param array $options {
          *    The service options.
          *
-         *    @type string $api_key     The API key.
-         *    @type string $formality   Sets whether the translated text should lean towards formal or informal language.
-         *                              Possible values are `'default'`, `'prefer_more'` (formal if available), and `'prefer_less'` (informal if available).
-         *    @type string $glossary_id Optional. ID of the glossary to use. Default is an empty string
+         *    @type string        $api_key      The API key.
+         *    @type string        $formality    Sets whether the translated text should lean towards formal or informal language.
+         *                                      Possible values are `'default'`, `'prefer_more'` (formal if available), and `'prefer_less'` (informal if available).
+         *    @type array<string> $glossary_ids Optional. IDs of glossaries to use. Default is an empty array
          * }
          *
          * @phpstan-param array{
          *    api_key: string,
          *    formality?: DeeplFormality,
-         *    glossary_id?: string
+         *    glossary_ids?: array<string>
          * } $options
          */
         public function __construct(array $options)
@@ -3356,7 +3357,7 @@ namespace WP_Syntex\Polylang_Pro\Modules\Machine_Translation\Clients {
          *
          * @since 3.8
          *
-         * @return array|WP_Error A `WP_Error` on error, or an array on success with glossary IDs as array keys and glossary names as array values.
+         * @return array|WP_Error A `WP_Error` on error, or an array on success with glossaries IDs as array keys and glossaries names as array values.
          *
          * @phpstan-return array<non-falsy-string, non-empty-string>|WP_Error
          */
@@ -3386,6 +3387,19 @@ namespace WP_Syntex\Polylang_Pro\Modules\Machine_Translation\Clients {
          * @return void
          */
         public function add_billed_characters_notice(\WP_Error $error): void
+        {
+        }
+        /**
+         * Adds an info notice when translation ran without glossaries after a glossary language-pair error.
+         *
+         * Hooked on `pll_after_machine_translation` when a retry without glossaries is triggered.
+         *
+         * @since 4.0
+         *
+         * @param WP_Error $error Errors and notices generated during the translation process.
+         * @return void
+         */
+        public function add_glossaries_notice(\WP_Error $error): void
         {
         }
     }
@@ -4270,7 +4284,7 @@ namespace WP_Syntex\Polylang_Pro\Modules\Machine_Translation\Services {
      * @phpstan-type DeeplOptions array{
      *    api_key: string,
      *    formality: DeeplFormality,
-     *    glossary_id: string
+     *    glossary_ids: array<string>
      * }
      *
      * @since 3.6

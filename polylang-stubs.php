@@ -9341,6 +9341,8 @@ namespace {
     /**
      * Allows to load a fallback translation file if a translation doesn't exist in the current locale.
      *
+     * Note: `en_US` cannot have locale fallbacks, since it's always available without language files.
+     *
      * @since 2.9
      */
     class PLL_Locale_Fallback

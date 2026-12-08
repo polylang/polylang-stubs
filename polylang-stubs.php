@@ -30971,6 +30971,30 @@ namespace {
         {
         }
         /**
+         * Returns the capabilities used when registering a Polylang taxonomy.
+         *
+         * WordPress assigns `tax_input` only when the current user has `assign_terms` (`wp_insert_post()`). Mapping
+         * every term capability to `manage_languages` makes core skip `tax_input` for these taxonomies, and also blocks
+         * the taxonomy screens and the REST terms API. Creating or assigning a term stays possible only through
+         * Polylang's APIs (`Languages::add()`, `Languages::update()`, `PLL_Translatable_Object::set_language()`,
+         * `PLL_Translated_Object::save_translations()`): they call `wp_insert_term()` and `wp_set_object_terms()`, which
+         * do not check these capabilities.
+         *
+         * @since 3.9.3
+         *
+         * @return string[]
+         *
+         * @phpstan-return array{
+         *     manage_terms: non-falsy-string,
+         *     edit_terms: non-falsy-string,
+         *     delete_terms: non-falsy-string,
+         *     assign_terms: non-falsy-string
+         * }
+         */
+        protected function get_taxonomy_capabilities(): array
+        {
+        }
+        /**
          * Hooks sanitization for a Polylang taxonomy that stores serialized data in term descriptions.
          *
          * @since 3.8.10

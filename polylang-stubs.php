@@ -21155,6 +21155,10 @@ namespace {
          */
         protected $options;
         /**
+         * @var PLL_Model
+         */
+        protected $model;
+        /**
          * Constructor
          * Setup actions
          *

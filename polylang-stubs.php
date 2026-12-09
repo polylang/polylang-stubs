@@ -2983,6 +2983,7 @@ namespace WP_Syntex\Polylang_Pro\Editors\Screens {
          * @since 3.7
          *
          * @return string The handle.
+         * @phpstan-return non-empty-string
          */
         protected function get_handle(): string
         {

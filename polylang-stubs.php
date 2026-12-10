@@ -18732,7 +18732,7 @@ namespace WP_Syntex\Polylang\Widgets {
          * @since 3.9
          *
          * @param array $instance Current settings.
-         * @return null
+         * @return void
          *
          * @phpstan-param NewInstance|OldInstance $instance
          */
@@ -19123,7 +19123,7 @@ namespace {
          * @param string $tab The name of the screen (`lang`, `strings`, `settings`).
          * @return string
          *
-         * @phpstan-return non-empty-string
+         * @phpstan-return non-falsy-string
          */
         public static function get_screen_slug(string $tab): string
         {
@@ -28175,6 +28175,9 @@ namespace {
          * @param string $lang Language code of the target object
          * @param bool   $sync Optional, defaults to true. True if it is synchronization, false if it is a copy
          * @return void
+         *
+         * @phpstan-param int<0, max> $from
+         * @phpstan-param int<0, max> $to
          */
         public function copy($from, $to, $lang, $sync = \false)
         {
@@ -28189,6 +28192,9 @@ namespace {
          * @param object $obj          Not used.
          * @param int[]  $translations The list of translations object ids.
          * @return void
+         *
+         * @phpstan-param int<0, max> $object_id
+         * @phpstan-param array<string, int<0, max>> $translations
          */
         public function save_object($object_id, $obj, $translations)
         {
@@ -28843,8 +28849,8 @@ namespace {
          *
          * @since 2.0
          *
-         * @param mixed         $null Not used.
-         * @param array| string $args See arguments of icl_get_languages().
+         * @param mixed  $null Not used.
+         * @param string $args See arguments of icl_get_languages().
          * @return array Array of arrays per language.
          */
         public function wpml_active_languages($null, $args = '')
@@ -30891,6 +30897,7 @@ namespace {
      *     id_column: non-empty-string,
      *     default_alias: non-empty-string
      * }
+     * @phpstan-type TaxonomyName lowercase-string&non-falsy-string
      */
     abstract class PLL_Translatable_Object
     {
@@ -30918,7 +30925,7 @@ namespace {
          * @var string[]
          * @see PLL_Translatable_Object::get_object_term()
          *
-         * @phpstan-var list<non-empty-string>
+         * @phpstan-var list<TaxonomyName>
          */
         protected $tax_to_cache = array();
         /**
@@ -30926,7 +30933,7 @@ namespace {
          *
          * @var string
          *
-         * @phpstan-var non-empty-string
+         * @phpstan-var TaxonomyName
          */
         protected $tax_language;
         /**
@@ -31530,6 +31537,8 @@ namespace {
      * Abstract class to use for object types that support translations.
      *
      * @since 1.8
+     *
+     * @phpstan-import-type TaxonomyName from PLL_Translatable_Object
      */
     abstract class PLL_Translated_Object extends \PLL_Translatable_Object
     {
@@ -31538,7 +31547,7 @@ namespace {
          *
          * @var string
          *
-         * @phpstan-var non-empty-string
+         * @phpstan-var TaxonomyName
          */
         protected $tax_translations;
         /**
@@ -31790,6 +31799,7 @@ namespace {
      * @since 1.8
      *
      * @phpstan-import-type DBInfoWithType from PLL_Translatable_Object_With_Types_Interface
+     * @phpstan-import-type TaxonomyName from PLL_Translatable_Object
      */
     class PLL_Translated_Post extends \PLL_Translated_Object implements \PLL_Translatable_Object_With_Types_Interface
     {
@@ -31799,7 +31809,7 @@ namespace {
          *
          * @var string
          *
-         * @phpstan-var non-empty-string
+         * @phpstan-var TaxonomyName
          */
         protected $tax_language = 'language';
         /**
@@ -31824,7 +31834,7 @@ namespace {
          *
          * @var string
          *
-         * @phpstan-var non-empty-string
+         * @phpstan-var TaxonomyName
          */
         protected $tax_translations = 'post_translations';
         /**
@@ -32044,6 +32054,7 @@ namespace {
      * @since 1.8
      *
      * @phpstan-import-type DBInfoWithType from PLL_Translatable_Object_With_Types_Interface
+     * @phpstan-import-type TaxonomyName from PLL_Translatable_Object
      */
     class PLL_Translated_Term extends \PLL_Translated_Object implements \PLL_Translatable_Object_With_Types_Interface
     {
@@ -32053,7 +32064,7 @@ namespace {
          *
          * @var string
          *
-         * @phpstan-var non-empty-string
+         * @phpstan-var TaxonomyName
          */
         protected $tax_language = 'term_language';
         /**
@@ -32086,7 +32097,7 @@ namespace {
          *
          * @var string
          *
-         * @phpstan-var non-empty-string
+         * @phpstan-var TaxonomyName
          */
         protected $tax_translations = 'term_translations';
         /**
@@ -33269,7 +33280,7 @@ namespace {
      *
      * @since 1.0
      *
-     * @param string|array $args optional
+     * @param string $args optional
      * @return array array of arrays per language
      */
     function icl_get_languages($args = '')

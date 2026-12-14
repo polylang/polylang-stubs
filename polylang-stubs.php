@@ -12157,9 +12157,21 @@ namespace {
         {
         }
         /**
+         * Returns the base slugs that may prefix the rewrite rule keys of a slug type.
+         *
+         * @since 4.0
+         *
+         * @param string $type The type of slug.
+         * @return string[] The possible base slugs, the canonical slug first.
+         */
+        protected function get_rule_base_slugs($type)
+        {
+        }
+        /**
          * Translates a slug in rewrite rules
          *
          * @since 1.9
+         * @since 4.0 Also match the current `$wp_rewrite` base for author and search slugs.
          *
          * @param string[] $rules Rewrite rules.
          * @param string   $type  The type of slug to translate.

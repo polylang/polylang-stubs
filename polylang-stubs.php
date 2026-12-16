@@ -25849,7 +25849,7 @@ namespace {
          *
          * @var string[]
          */
-        protected $always_rewrite = array('date', 'root', 'comments', 'search', 'author');
+        protected $always_rewrite = array('date', 'root', 'comments', 'search', 'author', 'random');
         /**
          * Constructor.
          *
@@ -26217,7 +26217,7 @@ namespace {
         {
         }
         /**
-         * The rewrite rules !
+         * The rewrite rules!
          *
          * Always make sure that the default language is at the end in case the language information is hidden for default language.
          * Thanks to brbrbr http://wordpress.org/support/topic/plugin-polylang-rewrite-rules-not-correct.
@@ -29854,6 +29854,38 @@ namespace {
          * @return WP_REST_Response|WP_HTTP_Response|WP_Error|mixed
          */
         public function set_filters_sanitization($response)
+        {
+        }
+    }
+    /**
+     * Applies modifications to rewrite rules.
+     *
+     * @since 4.0
+     */
+    class PLL_Rewrite_Rules
+    {
+        /**
+         * Constructor.
+         *
+         * @since 4.0
+         *
+         * @param string[]  $rules          Rewrite rules.
+         * @param PLL_Model $model          Instance of `PLL_Model`.
+         * @param string[]  $always_rewrite The name of the rewrite rules to always modify.
+         */
+        public function __construct(array $rules, \PLL_Model $model, array $always_rewrite)
+        {
+        }
+        /**
+         * Returns the rules modified by the instance.
+         *
+         * @since 4.0
+         *
+         * @return string[]
+         *
+         * @phpstan-return array<string, string>
+         */
+        public function get(): array
         {
         }
     }
